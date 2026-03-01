@@ -1,6 +1,104 @@
 @import "tailwindcss";
 
+/* Frost Snow Morphism Theme */
+:root {
+  --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  --frost-glass-bg: rgba(255, 255, 255, 0.08);
+  --frost-glass-border: rgba(255, 255, 255, 0.15);
+  --frost-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --frost-card-border: rgba(255, 255, 255, 0.12);
+}
+
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
+  background: var(--gradient-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Static snow background - no animation for performance */
+.snow-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(4px 4px at 100px 50px, #ffffff, transparent),
+    radial-gradient(6px 6px at 200px 150px, #ffffff, transparent),
+    radial-gradient(3px 3px at 300px 250px, #ffffff, transparent),
+    radial-gradient(4px 4px at 400px 350px, #ffffff, transparent),
+    radial-gradient(5px 5px at 500px 100px, #ffffff, transparent),
+    radial-gradient(3px 3px at 50px 200px, #ffffff, transparent),
+    radial-gradient(4px 4px at 150px 300px, #ffffff, transparent),
+    radial-gradient(6px 6px at 250px 400px, #ffffff, transparent),
+    radial-gradient(3px 3px at 350px 500px, #ffffff, transparent),
+    radial-gradient(4px 4px at 450px 200px, #ffffff, transparent);
+  background-size: 550px 550px;
+  opacity: 0.2;
+}
+
+/* Frost glass effect - optimized */
+.frost-glass {
+  background: var(--frost-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--frost-glass-border);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Frost card effect - optimized */
+.frost-card {
+  background: var(--frost-card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--frost-card-border);
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Static gradient text */
+.bg-gradient-to-r {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Content wrapper */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .snow-bg {
+    opacity: 0.1;
+  }
 }

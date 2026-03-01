@@ -1,4 +1,4 @@
-# HustleHub Aggregator
+# Rejob Aggregator
 
 Lightweight Express API to expose job listings to the frontend.
 

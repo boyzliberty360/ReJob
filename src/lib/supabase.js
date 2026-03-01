@@ -1,7 +1,19 @@
 import { createClient } from '@supabase/supabase-js'
 
-// Replace with your Project URL and Key
-const supabaseUrl = 'https://aqkxztdzzeothveiwbsx.supabase.co'
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFxa3h6dGR6emVvdGh2ZWl3YnN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxNDAxMDEsImV4cCI6MjA4NzcxNjEwMX0.ABrj5NCIs79f1eDNJ1MDSgs0tk4aM4mZaVFz-74OORo'
+// Use environment variables for production security
+// Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
-export const supabase = createClient(supabaseUrl, supabaseKey)
+// Validate that credentials are properly configured
+if (!supabaseUrl || !supabaseKey) {
+  throw new Error('Missing Supabase configuration. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file')
+}
+
+export const supabase = createClient(supabaseUrl, supabaseKey, {
+  auth: {
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: true
+  }
+})
